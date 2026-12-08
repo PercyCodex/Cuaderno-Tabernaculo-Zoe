@@ -13,10 +13,9 @@ function Inicio() {
     ];
 
     return (
-        <div className="container ">
-            <div className="row">
-                <div className="imagen col-12  d-flex justify-content-center">
-                    <img className='img-fluid' src={imgf} alt="imagen" />
+        <section className="hero d-flex justify-content-center ">
+            
+                    <img className='hero-fondo' src={imgf} alt="imagen" />
                     <div className="col-12 d-flex flex-column justify-content-center g-4 tituloC">
                         <h3 className="titulo d-flex justify-content-center">
                             <span>B</span>
@@ -33,7 +32,7 @@ function Inicio() {
                         </h3>
                         
                         <div className='col-12 contenedor-p'>
-                            <h1 className="titulo-Principal col-9 ">A CANCIONERO ZOE</h1>
+                            <h1 className="titulo-Principal col-11 ">A CANCIONERO ZOE</h1>
                         </div>
 
                         <div className="tarjeta-ensayo mt-3 ">
@@ -42,7 +41,7 @@ function Inicio() {
                                     <span>📅</span>
                                     <span className="fw-semibold">Ensayo de esta semana</span>
                                 </div>
-                                <a href="#todos" className="ver-todos">Ver todos →</a>
+                                <a href="/" className="ver-todos">Ver todos →</a>
                             </div>
 
                             <ul className="lista-canciones list-unstyled m-0 mt-2">
@@ -58,9 +57,7 @@ function Inicio() {
                             </ul>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
+        </section>
     );
 }
 

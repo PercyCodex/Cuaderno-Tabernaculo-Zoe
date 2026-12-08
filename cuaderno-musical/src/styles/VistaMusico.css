@@ -1,0 +1,68 @@
+.contenedorMusical {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.modoMusic {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.cabezeraMusic {
+    height: 30vh;
+    min-height: 160px;
+    width: 25%;
+    
+    overflow: hidden;
+    border-radius: 10px;
+
+    border: 1px solid white;
+    padding: 0;
+
+}
+
+.contenedorimg .t{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+
+}
+
+
+
+
+.imagenMusic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+
+}
+
+
+
+@media (max-width:768px) {
+    .cabezeraMusic {
+        height: auto;
+        min-height: 130px;
+        width: 50%;
+    }
+
+    .contenedorimg {
+        height: 100%;
+        width: 100%;
+    }
+
+    .imagenMusic {
+        height: 150px;
+
+    }
+}

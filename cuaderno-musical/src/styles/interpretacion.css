@@ -1,0 +1,179 @@
+.canciones {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.btn-close:focus,
+.btn-close:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.tarjeta-modo {
+    display: grid;
+    grid-template-rows: 8fr 2fr;
+    width: 380px;
+    height: 410px;
+    border: 5px solid #929292;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.imagen-modo {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.accion-modo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid white;
+}
+
+
+.modal-overlay-custom{
+    position: fixed;
+    inset: 0;
+    background: #000000c0;
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050;
+    overflow: hidden;
+}
+
+
+
+
+.imagenMusico::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/images/instrumentos.jpeg');
+    background-position: center;
+    background-size: cover;
+    transition: filter 0.3s linear, transform 0.3s linear;
+    z-index: 1;
+}
+
+
+.imagenMusico:hover::before {
+    filter: blur(4px);
+    transform: scale(1.05);
+}
+
+.imagenMusico:hover::after {
+    position: absolute;
+    content: 'Acordes';
+    color: azure;
+    font-size: 3rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.modal-card-custom {
+    width: fit-content;
+    max-width: 95vw;
+}
+
+
+
+
+.imagenCantante::before{
+    content: '';
+    position: absolute;
+    background-image: url('../assets/images/cantante.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: filter 0.3s linear, transform 0.3s linear;
+    z-index: 1;
+    inset: 0;
+}
+
+.imagenCantante:hover:before {
+    filter: blur(4px);
+    transform: scale(1.05);
+}
+
+.imagenCantante:hover::after {
+    position: absolute;
+    content: 'Letra';
+    color: azure;
+    font-size: 3rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+
+
+
+@media (max-width: 768px) {
+    .modal-card-custom {
+        width: 92vw;
+        height: auto;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+
+    .canciones {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .tarjeta-modo {
+        grid-template-rows: 1fr;
+        width: 100%;
+        max-width: 300px;
+        height: 180px;
+    }
+
+    .imagen-modo,
+    .accion-modo{
+        grid-area:1/1;
+    }
+
+    .accion-modo {
+        border: none;
+        padding: 0 8px;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 2;
+    }
+    .accion-modo .btn {
+        width: 75%;
+        height: 34%;
+        padding: 12px 0;
+        font-size: 2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+
+        &:hover{
+            border: none;
+            background: transparent;
+            color: white;
+            filter: drop-shadow(10px 5px 50px rgb(253, 253, 253));
+        }
+
+        &:focus{
+            background: none;
+            border: none;
+        }
+    }
+
+
+    .imagenMusico:hover::after,
+    .imagenCantante:hover::after {
+        display: none;
+    }
+}

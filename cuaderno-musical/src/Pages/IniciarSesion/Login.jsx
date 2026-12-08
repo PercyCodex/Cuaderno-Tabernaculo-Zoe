@@ -337,7 +337,7 @@ const Login = ({ onClose, onLoginSuccess }) => {
                             type="register"
                             activeView={activeView}
                             title="¡Qué bueno verte!"
-                            text="Inicia sesión y descubre todos los detalles especiales que tenemos para ti."
+                            text="Regístrate gratis para conocer más sobre nuestra comunidad y sus cantos."
                             buttonText="INICIAR SESIÓN"
                             onToggle={toggleView}
                         />
@@ -352,7 +352,7 @@ const Login = ({ onClose, onLoginSuccess }) => {
                             type="login"
                             activeView={activeView}
                             title="¡Hola!"
-                            text="Crea tu cuenta y comienza a compartir momentos inolvidables."
+                            text="Crea tu cuenta para conocer más y guardar las canciones que más te gustan."
                             buttonText="CREAR CUENTA"
                             onToggle={toggleView}
                         />

@@ -1,5 +1,24 @@
+:root {
+    --fondo-pagina: #050505;
+    --fondo-nav: #1C1C1E;
+    --texto-nav: #ffffff;
+    --texto-link: #a6aab1;
+}
+
+body:has(#btn:checked) {
+    --fondo-pagina: #f4f4f5;
+    --fondo-nav: #ffffff;
+    --texto-nav: #1c1c1e;
+    --texto-link: #52525b;
+}
+
+body {
+    background-color: var(--fondo-pagina);
+    transition: 0.3s;
+}
+
 .navbar-custom {
-    background-color: #1C1C1E;
+    background-color: var(--fondo-nav);
     padding: 10px 10px;
     box-shadow: 5px 0px 25px 10px black;
     position: sticky;
@@ -7,22 +26,30 @@
     z-index: 1030;
 }
 
+
 .imagen-logo {
     width: clamp(55px, 5.2vw, 85px);
-    border-radius: 8px;
+    aspect-ratio: 1/1;
+    height: auto;
+    filter: drop-shadow(0px 0px 6px  rgb(3, 3, 3));
+
 }
+
+/*Region logo animacion*/
+
+/*End Region*/
 
 
 .navbar-brand h6 {
-    color: white;
+    color: var(--texto-nav);
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .navbar-brand h5 {
-    color: white;
+    color: var(--texto-nav);
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .navbar-brand small {
@@ -35,14 +62,14 @@
 }
 
 .navbar-custom .nav-link {
-    color: #a6aab1;
+    color: var(--texto-link);
     font-size: 18px;
     display: flex;
     justify-content: center;
     align-items: center;
 
     &:hover {
-        color: white;
+        color: var(--texto-nav);
     }
 
     &:hover::before {
@@ -77,49 +104,70 @@
 
 
 
-.theme-button {
-    display: flex;
-    align-items: center;
-    gap: 7px;
 
-    margin-right: 15px;
-    border: none;
-    background: transparent;
-    color: #d1d5db;
+.ambiente{
+    height: 30px;
+    width: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    gap: 5px;
+    color: var(--texto-nav);
+}
+
+label:nth-child(1){
     cursor: pointer;
 }
 
-.theme-switch {
-    width: 40px;
-    height: 20px;
-    background: #374151;
-    border-radius: 20px;
+label:nth-child(3){
+    height: 100%;
+    width: 60px;
+    border: 1px solid var(--texto-nav);
+    border-radius: 23px;
     position: relative;
 }
 
-.theme-switch::before {
-    content: "";
+label:nth-child(4){
+    cursor: pointer;
+}
+
+#btn{
     position: absolute;
+    opacity: 0;
+}
 
-    width: 20px;
-    height: 20px;
-    background: white;
+
+label:nth-child(3)::before{
+    content: '';
+    position: absolute;
+    border: 1px solid var(--texto-nav);
+    width: 27px;
+    height: 27px;
     border-radius: 50%;
-
-    top: 0px;
-    left: 4px;
-
-    transition: 0.3s;
 }
 
-.theme-switch.active::before {
-    transform: translateX(16px);
+
+input:checked ~ label:nth-child(3){
+    background: rgb(61, 60, 60);
 }
+
+input:checked ~ label:nth-child(3)::before{
+    transform: translateX(30px);
+    border: 1px solid white;
+}
+
+
+
+
+
+
+
 
 
 .btn-login {
     border: 1px solid #6b7280;
-    color: white;
+    color: var(--texto-nav);
     font-size: 18px;
     padding: 6px 12px;
 }
@@ -162,13 +210,15 @@
     outline: none;
 }
 
+
+
 @media (max-width: 768px) {
     .navbar-collapse {
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
-        background-color: #1C1C1E;
+        background-color: var(--fondo-nav);
         z-index: 1000;
         padding: 15px 25px;
     }
